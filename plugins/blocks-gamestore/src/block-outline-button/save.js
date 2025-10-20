@@ -1,9 +1,12 @@
-import { useBlockProps } from '@wordpress/block-editor';
+import { __ } from '@wordpress/i18n';
+import { useBlockProps, RichText } from '@wordpress/block-editor';
 
-export default function save() {
+export default function Save({ attributes }) {
+	const { text, href } = attributes;
+	
 	return (
-		<p { ...useBlockProps.save() }>
-			{ 'Blocks Gamestore – hello from the saved content!' }
-		</p>
+		<a {...useBlockProps.save({ href, className: 'outline-btn' })}>
+			<RichText.Content value={text} />
+		</a>
 	);
 }
