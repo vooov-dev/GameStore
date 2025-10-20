@@ -30,3 +30,97 @@ function gkvso_remove_dashboard_widgets() {
 	unset( $wp_meta_boxes['dashboard']['normal']['core']['dashboard_site_health'] ); //
 }
 add_action( 'wp_dashboard_setup', 'gkvso_remove_dashboard_widgets' );
+
+// TODO: Переместить эти функции в отдельный файл для поддержки SVG
+/**
+ * Разрешить загрузку SVG файлов
+ * Добавляет поддержку SVG в медиабиблиотеку WordPress
+ */
+function gkvso_allow_svg_upload( $mimes ) {
+	$mimes['svg'] = 'image/svg+xml';
+	return $mimes;
+}
+add_filter( 'upload_mimes', 'gkvso_allow_svg_upload' );
+
+/**
+ * Исправить отображение SVG в медиабиблиотеке
+ * Добавляет корректное отображение миниатюр SVG файлов
+ */
+function gkvso_fix_svg_display_for_media_uploader( $response, $attachment, $meta ) {
+	if ( $response['type'] === 'image' && $response['subtype'] === 'svg+xml' ) {
+		$response['image'] = array(
+			'src' => $response['url'],
+		);
+	}
+	return $response;
+}
+add_filter( 'wp_prepare_attachment_for_js', 'gkvso_fix_svg_display_for_media_uploader', 10, 3 );
+
+/**
+ * Добавить размеры для SVG файлов
+ * Устанавливает размеры по умолчанию для SVG изображений
+ */
+function gkvso_svg_dimensions( $svg ) {
+	$svg = simplexml_load_file( $svg );
+	if ( $svg ) {
+		$width  = (string) $svg['width'];
+		$height = (string) $svg['height'];
+		return array( 'width' => intval( $width ), 'height' => intval( $height ) );
+	}
+	// Размеры по умолчанию, если не удается определить
+	return array( 'width' => 150, 'height' => 150 );
+}
+
+/**
+ * Безопасность SVG - очистка содержимого
+ * Проверяет SVG файлы на наличие потенциально опасного кода
+ */
+function gkvso_sanitize_svg( $file ) {
+	// Проверяем, что это SVG файл
+	if ( $file['type'] !== 'image/svg+xml' ) {
+		return $file;
+	}
+
+	// Читаем содержимое файла
+	$svg_content = file_get_contents( $file['tmp_name'] );
+	
+	// Список запрещенных тегов и атрибутов для безопасности
+	$dangerous_tags = array( 'script', 'object', 'embed', 'iframe', 'link' );
+	$dangerous_attrs = array( 'onload', 'onerror', 'onclick', 'onmouseover' );
+	
+	// Проверяем наличие опасных элементов
+	foreach ( $dangerous_tags as $tag ) {
+		if ( strpos( $svg_content, '<' . $tag ) !== false ) {
+			$file['error'] = 'SVG файл содержит потенциально опасные элементы.';
+			return $file;
+		}
+	}
+	
+	foreach ( $dangerous_attrs as $attr ) {
+		if ( strpos( $svg_content, $attr . '=' ) !== false ) {
+			$file['error'] = 'SVG файл содержит потенциально опасные атрибуты.';
+			return $file;
+		}
+	}
+	
+	return $file;
+}
+add_filter( 'wp_handle_upload_prefilter', 'gkvso_sanitize_svg' );
+
+/**
+ * Добавить CSS для корректного отображения SVG в админке
+ */
+function gkvso_svg_admin_styles() {
+	echo '<style>
+		.attachment-info .thumbnail img[src$=".svg"] {
+			width: 100% !important;
+			height: auto !important;
+		}
+		.media-icon img[src$=".svg"] {
+			width: 100%;
+			height: auto;
+		}
+	</style>';
+}
+add_action( 'admin_head', 'gkvso_svg_admin_styles' );
+
