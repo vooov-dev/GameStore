@@ -1,0 +1,50 @@
+{
+	"version": 2,
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "secondary",
+					"color": "#FAFAFA",
+					"name": "Secondary"
+				},
+				{
+					"slug": "background-default",
+					"color": "#0E0D0F",
+					"name": "Background Default"
+				},
+				{
+					"slug": "text-primary",
+					"color": "#FFFFFF",
+					"name": "Text Primary"
+				},
+				{
+					"slug": "text-secondary",
+					"color": "#FFFFFFB3",
+					"name": "Text Primary"
+				},
+				{
+					"slug": "contrast",
+					"color": "#0A090A",
+					"name": "Contrast"
+				},
+				{
+					"slug": "divider-main",
+					"color": "#FFFFFF1F",
+					"name": "Divider Main"
+				},
+				{
+					"slug": "divider-input",
+					"color": "#FFFFFF3D",
+					"name": "Divider Input"
+				},
+				{
+					"slug": "shadow",
+					"color": "#0E0D0FA3",
+					"name": "Shadow Color"
+				}
+			]
+		}
+	}
+}

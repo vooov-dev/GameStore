@@ -30,12 +30,12 @@ function game_store_enqueue() {
 		wp_get_theme()->get( 'Version' )
 	);
 
-	wp_enqueue_style(
-		'game-store-google-fonts',
-		'https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;700&display=swap',
-		[],
-		wp_get_theme()->get( 'Version' )
-	);
+	// wp_enqueue_style(
+	// 	'game-store-google-fonts',
+	// 	'https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;700&display=swap',
+	// 	[],
+	// 	wp_get_theme()->get( 'Version' )
+	// );
 
 	wp_enqueue_script(
 		'game-store-main-script',
