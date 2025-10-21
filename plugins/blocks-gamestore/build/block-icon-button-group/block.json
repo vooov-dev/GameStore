@@ -5,11 +5,25 @@
   "version": "0.0.1",
   "title": "Icon Buttons",
   "category": "game-store",
-  "icon": "button",
+  "icon": "layout",
   "description": "A custom icon buttons block for the Game Store theme.",
   "example": {},
   "supports": {
-    "html": false
+    "align": true,
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "layout": {
+      "allowSwitching": true,
+      "allowInheriting": true,
+      "default": {
+        "type": "flex",
+        "justifyContent": "flex-start",
+        "orientation": "horizontal",
+        "flexWrap": "wrap"
+      }
+    }
   },
   "textdomain": "blocks-gamestore",
   "editorScript": "file:./index.js",

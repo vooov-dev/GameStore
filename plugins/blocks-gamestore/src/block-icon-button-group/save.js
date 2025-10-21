@@ -1,9 +1,11 @@
-import { useBlockProps } from '@wordpress/block-editor';
+import { useBlockProps, InnerBlocks } from '@wordpress/block-editor';
 
-export default function save() {
+export default function Save() {
 	return (
-		<p { ...useBlockProps.save() }>
-			{ 'Blocks Gamestore – hello from the saved content!' }
-		</p>
+		<div {...useBlockProps.save({
+			className: 'btn-icon-group',
+		})}>
+			<InnerBlocks.Content />
+		</div>
 	);
 }

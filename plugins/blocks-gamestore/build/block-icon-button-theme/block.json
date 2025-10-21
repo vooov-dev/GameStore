@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "blocks-gamestore/icon-btn-theme",
+  "version": "0.0.1",
+  "title": "Theme Toggle",
+  "category": "game-store",
+  "icon": "button",
+  "description": "A custom theme toggle block for the Game Store theme.",
+  "example": {},
+  "supports": {
+    "html": false
+  },
+  "textdomain": "blocks-gamestore",
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "viewScript": "file:./view.js"
+}
