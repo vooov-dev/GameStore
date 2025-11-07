@@ -1,0 +1,18 @@
+.btn-icon {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	
+	width: 36px;
+	height: 36px;
+
+	color: rgba(14, 13, 15, 0.64); //TODO: Заменить на переменные с админки
+
+	&_admin {
+		outline: 1px solid blue; //TODO: Заменить на цвет с переменной
+	}
+
+	svg {
+		fill: currentColor;
+	}
+}

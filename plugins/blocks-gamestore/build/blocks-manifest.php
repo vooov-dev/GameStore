@@ -13,8 +13,16 @@ return array(
 		'example' => array(
 			
 		),
-		'supports' => array(
-			'html' => false
+		'attributes' => array(
+			'url' => array(
+				'type' => 'string'
+			),
+			'alt' => array(
+				'type' => 'string'
+			),
+			'id' => array(
+				'type' => 'number'
+			)
 		),
 		'textdomain' => 'blocks-gamestore',
 		'editorScript' => 'file:./index.js',
@@ -36,41 +44,6 @@ return array(
 		),
 		'supports' => array(
 			'html' => false
-		),
-		'textdomain' => 'blocks-gamestore',
-		'editorScript' => 'file:./index.js',
-		'editorStyle' => 'file:./index.css',
-		'style' => 'file:./style-index.css',
-		'viewScript' => 'file:./view.js'
-	),
-	'block-icon-button-group' => array(
-		'$schema' => 'https://schemas.wp.org/trunk/block.json',
-		'apiVersion' => 3,
-		'name' => 'blocks-gamestore/icon-btn-group',
-		'version' => '0.0.1',
-		'title' => 'Icon Buttons',
-		'category' => 'game-store',
-		'icon' => 'layout',
-		'description' => 'A custom icon buttons block for the Game Store theme.',
-		'example' => array(
-			
-		),
-		'supports' => array(
-			'align' => true,
-			'spacing' => array(
-				'margin' => true,
-				'padding' => true
-			),
-			'layout' => array(
-				'allowSwitching' => true,
-				'allowInheriting' => true,
-				'default' => array(
-					'type' => 'flex',
-					'justifyContent' => 'flex-start',
-					'orientation' => 'horizontal',
-					'flexWrap' => 'wrap'
-				)
-			)
 		),
 		'textdomain' => 'blocks-gamestore',
 		'editorScript' => 'file:./index.js',
@@ -143,6 +116,41 @@ return array(
 			'href' => array(
 				'type' => 'string',
 				'default' => '#'
+			)
+		),
+		'textdomain' => 'blocks-gamestore',
+		'editorScript' => 'file:./index.js',
+		'editorStyle' => 'file:./index.css',
+		'style' => 'file:./style-index.css',
+		'viewScript' => 'file:./view.js'
+	),
+	'block-icon-button-group' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'blocks-gamestore/icon-btn-group',
+		'version' => '0.0.1',
+		'title' => 'Icon Buttons',
+		'category' => 'game-store',
+		'icon' => 'layout',
+		'description' => 'A custom icon buttons block for the Game Store theme.',
+		'example' => array(
+			
+		),
+		'supports' => array(
+			'align' => true,
+			'spacing' => array(
+				'margin' => true,
+				'padding' => true
+			),
+			'layout' => array(
+				'allowSwitching' => true,
+				'allowInheriting' => true,
+				'default' => array(
+					'type' => 'flex',
+					'justifyContent' => 'flex-start',
+					'orientation' => 'horizontal',
+					'flexWrap' => 'wrap'
+				)
 			)
 		),
 		'textdomain' => 'blocks-gamestore',

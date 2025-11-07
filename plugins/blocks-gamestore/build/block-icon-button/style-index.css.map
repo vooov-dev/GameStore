@@ -1,0 +1,1 @@
+{"version":3,"file":"block-icon-button/style-index.css","mappings":";;;AAAA;EACC;AACD;;AAEA;EACC;AACD,C","sources":["webpack://blocks-gamestore/./src/block-icon-button/style.scss"],"sourcesContent":[".image-block__wrapper {\r\n\ttext-align: center;\r\n}\r\n\r\n.image-block__button {\r\n\tmargin-top: 10px;\r\n}"],"names":[],"sourceRoot":""}

@@ -1,9 +1,85 @@
-import { __ } from '@wordpress/i18n';
-import { useBlockProps } from '@wordpress/block-editor';
-import './editor.scss';
+import { MediaUploadCheck, MediaUpload } from '@wordpress/block-editor';
+import { capturePhoto, Icon } from '@wordpress/icons';
+import { useState, useEffect, createElement } from '@wordpress/element';
 
-export default function Edit() {
+// TODO: Чет херня. Подумать, может можно сделать лучше. Если, что вынести в отдельные утилиты.
+function svgToReactElement(svgElement) {
+    if (!svgElement) return null;
+
+    const tagName = svgElement.tagName.toLowerCase();
+    const attributes = {};
+    
+    // Копируем все атрибуты
+    Array.from(svgElement.attributes).forEach(attr => {
+        let attrName = attr.name;
+        
+        // Преобразуем атрибуты в camelCase для React
+        if (attrName === 'class') attrName = 'className';
+        if (attrName.includes('-')) {
+            attrName = attrName.replace(/-([a-z])/g, (g) => g[1].toUpperCase());
+        }
+        
+        attributes[attrName] = attr.value;
+    });
+
+    // Рекурсивно обрабатываем дочерние элементы
+    const children = Array.from(svgElement.childNodes).map((child, index) => {
+        if (child.nodeType === Node.ELEMENT_NODE) {
+            return svgToReactElement(child);
+        } else if (child.nodeType === Node.TEXT_NODE && child.textContent.trim()) {
+            return child.textContent;
+        }
+        return null;
+    }).filter(Boolean);
+
+    return createElement(tagName, { ...attributes, key: Math.random() }, ...children);
+}
+
+export default function({attributes, setAttributes}) {
+	console.log(attributes);
+	const {url, id, alt} = attributes;
+	const [loadIcon, setLoadIcon] = useState(null);
+
+	useEffect(() => {
+		if(url && url.endsWith('.svg')) {
+			fetch(url)
+				.then(response => response.text())
+				.then(svgText => {
+					const parser = new DOMParser();
+					const svgDoc = parser.parseFromString(svgText, 'image/svg+xml')
+					const svgElement = svgDoc.documentElement;
+
+					const test = svgToReactElement(svgElement);
+					console.log(test);
+
+					setLoadIcon(test);
+				})
+		}
+	}, [url])
+
+	const onIconSelect = (media) => {
+		const { url, alt,  id} = media;
+		setAttributes({url, alt, id})
+	}
+
 	return (
-		<p>Hello world</p>
-	);
+		<MediaUploadCheck>
+			<MediaUpload
+				onSelect={onIconSelect}
+				allowedType={['svg']}
+				value={id}
+				render={({open}) => (
+					<div className='btn-icon btn-icon_admin' onClick={open}>
+						<span>
+							{(attributes.id && loadIcon) ? (
+									<Icon icon={loadIcon} />
+							) : (
+									<Icon icon={capturePhoto} />
+							)}
+						</span>
+					</div>
+				)}
+			/>
+		</MediaUploadCheck>		
+	)
 }
