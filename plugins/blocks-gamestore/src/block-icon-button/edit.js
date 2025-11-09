@@ -36,10 +36,10 @@ function svgToReactElement(svgElement) {
 }
 
 export default function({attributes, setAttributes}) {
-	console.log(attributes);
 	const {url, id, alt} = attributes;
 	const [loadIcon, setLoadIcon] = useState(null);
 
+	// TODO: как будто бы можно упросить и написать лучше
 	useEffect(() => {
 		if(url && url.endsWith('.svg')) {
 			fetch(url)
@@ -50,7 +50,6 @@ export default function({attributes, setAttributes}) {
 					const svgElement = svgDoc.documentElement;
 
 					const test = svgToReactElement(svgElement);
-					console.log(test);
 
 					setLoadIcon(test);
 				})
