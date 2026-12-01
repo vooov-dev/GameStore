@@ -14,14 +14,21 @@ return array(
 			
 		),
 		'attributes' => array(
-			'url' => array(
+			'iconUrl' => array(
 				'type' => 'string'
 			),
-			'alt' => array(
+			'iconAlt' => array(
 				'type' => 'string'
 			),
-			'id' => array(
+			'iconId' => array(
 				'type' => 'number'
+			),
+			'action' => array(
+				'type' => 'string'
+			),
+			'target' => array(
+				'type' => 'string',
+				'default' => '_blank'
 			)
 		),
 		'textdomain' => 'blocks-gamestore',

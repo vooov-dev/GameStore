@@ -9,14 +9,21 @@
   "description": "A custom icon button block for the Game Store theme.",
   "example": {},
   "attributes": {
-    "url": {
+    "iconUrl": {
       "type": "string"
     },
-    "alt": {
+    "iconAlt": {
       "type": "string"
     },
-    "id": {
+    "iconId": {
       "type": "number"
+    },
+    "action": {
+      "type": "string"
+    },
+    "target": {
+      "type": "string",
+      "default": "_blank"
     }
   },
   "textdomain": "blocks-gamestore",

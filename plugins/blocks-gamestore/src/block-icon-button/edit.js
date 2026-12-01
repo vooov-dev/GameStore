@@ -1,4 +1,4 @@
-import { MediaUploadCheck, MediaUpload } from '@wordpress/block-editor';
+import { MediaUploadCheck, MediaUpload, useBlockProps } from '@wordpress/block-editor';
 import { capturePhoto, Icon } from '@wordpress/icons';
 import { useState, useEffect, createElement } from '@wordpress/element';
 
@@ -35,14 +35,14 @@ function svgToReactElement(svgElement) {
     return createElement(tagName, { ...attributes, key: Math.random() }, ...children);
 }
 
-export default function({attributes, setAttributes}) {
-	const {url, id, alt} = attributes;
+export default function Edit({attributes, setAttributes}) {
+	const {iconUrl, iconId} = attributes;
 	const [loadIcon, setLoadIcon] = useState(null);
 
 	// TODO: как будто бы можно упросить и написать лучше
 	useEffect(() => {
-		if(url && url.endsWith('.svg')) {
-			fetch(url)
+		if(iconUrl && iconUrl.endsWith('.svg')) {
+			fetch(iconUrl)
 				.then(response => response.text())
 				.then(svgText => {
 					const parser = new DOMParser();
@@ -54,11 +54,11 @@ export default function({attributes, setAttributes}) {
 					setLoadIcon(test);
 				})
 		}
-	}, [url])
+	}, [iconUrl])
 
 	const onIconSelect = (media) => {
-		const { url, alt,  id} = media;
-		setAttributes({url, alt, id})
+		const { url, alt,  id } = media;
+		setAttributes({url, alt,  id})
 	}
 
 	return (
@@ -66,11 +66,11 @@ export default function({attributes, setAttributes}) {
 			<MediaUpload
 				onSelect={onIconSelect}
 				allowedType={['svg']}
-				value={id}
+				value={iconId}
 				render={({open}) => (
-					<div className='btn-icon btn-icon_admin' onClick={open}>
+					<div {...useBlockProps({ className: 'btn-icon btn-icon_admin' })} onClick={open}>
 						<span>
-							{(attributes.id && loadIcon) ? (
+							{(iconId && loadIcon) ? (
 									<Icon icon={loadIcon} />
 							) : (
 									<Icon icon={capturePhoto} />

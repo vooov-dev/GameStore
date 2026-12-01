@@ -60,7 +60,7 @@ var capture_photo_default = /* @__PURE__ */ (0,react_jsx_runtime__WEBPACK_IMPORT
   \******************************************/
 /***/ ((module) => {
 
-module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"blocks-gamestore/icon-btn","version":"0.0.1","title":"Icon Button","category":"game-store","icon":"button","description":"A custom icon button block for the Game Store theme.","example":{},"attributes":{"url":{"type":"string"},"alt":{"type":"string"},"id":{"type":"number"}},"textdomain":"blocks-gamestore","editorScript":"file:./index.js","editorStyle":"file:./index.css","style":"file:./style-index.css","viewScript":"file:./view.js"}');
+module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"blocks-gamestore/icon-btn","version":"0.0.1","title":"Icon Button","category":"game-store","icon":"button","description":"A custom icon button block for the Game Store theme.","example":{},"attributes":{"iconUrl":{"type":"string"},"iconAlt":{"type":"string"},"iconId":{"type":"number"},"action":{"type":"string"},"target":{"type":"string","default":"_blank"}},"textdomain":"blocks-gamestore","editorScript":"file:./index.js","editorStyle":"file:./index.css","style":"file:./style-index.css","viewScript":"file:./view.js"}');
 
 /***/ }),
 
@@ -72,7 +72,7 @@ module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/tru
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (/* export default binding */ __WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */   "default": () => (/* binding */ Edit)
 /* harmony export */ });
 /* harmony import */ var _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/block-editor */ "@wordpress/block-editor");
 /* harmony import */ var _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_0__);
@@ -119,29 +119,28 @@ function svgToReactElement(svgElement) {
     key: Math.random()
   }, ...children);
 }
-/* harmony default export */ function __WEBPACK_DEFAULT_EXPORT__({
+function Edit({
   attributes,
   setAttributes
 }) {
-  console.log(attributes);
   const {
-    url,
-    id,
-    alt
+    iconUrl,
+    iconId
   } = attributes;
   const [loadIcon, setLoadIcon] = (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_3__.useState)(null);
+
+  // TODO: как будто бы можно упросить и написать лучше
   (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_3__.useEffect)(() => {
-    if (url && url.endsWith('.svg')) {
-      fetch(url).then(response => response.text()).then(svgText => {
+    if (iconUrl && iconUrl.endsWith('.svg')) {
+      fetch(iconUrl).then(response => response.text()).then(svgText => {
         const parser = new DOMParser();
         const svgDoc = parser.parseFromString(svgText, 'image/svg+xml');
         const svgElement = svgDoc.documentElement;
         const test = svgToReactElement(svgElement);
-        console.log(test);
         setLoadIcon(test);
       });
     }
-  }, [url]);
+  }, [iconUrl]);
   const onIconSelect = media => {
     const {
       url,
@@ -158,14 +157,16 @@ function svgToReactElement(svgElement) {
     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_0__.MediaUpload, {
       onSelect: onIconSelect,
       allowedType: ['svg'],
-      value: id,
+      value: iconId,
       render: ({
         open
       }) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-        className: "btn-icon btn-icon_admin",
+        ...(0,_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_0__.useBlockProps)({
+          className: 'btn-icon btn-icon_admin'
+        }),
         onClick: open,
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
-          children: attributes.id && loadIcon ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_wordpress_icons__WEBPACK_IMPORTED_MODULE_1__["default"], {
+          children: iconId && loadIcon ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_wordpress_icons__WEBPACK_IMPORTED_MODULE_1__["default"], {
             icon: loadIcon
           }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_wordpress_icons__WEBPACK_IMPORTED_MODULE_1__["default"], {
             icon: _wordpress_icons__WEBPACK_IMPORTED_MODULE_2__["default"]
@@ -211,29 +212,98 @@ __webpack_require__.r(__webpack_exports__);
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (/* binding */ save)
+/* harmony export */   "default": () => (/* binding */ Save)
 /* harmony export */ });
-/* harmony import */ var _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/block-editor */ "@wordpress/block-editor");
-/* harmony import */ var _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _wordpress_icons__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/icons */ "./node_modules/@wordpress/icons/build-module/icon/index.js");
+/* harmony import */ var _wordpress_icons__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/icons */ "./node_modules/@wordpress/icons/build-module/library/capture-photo.js");
+/* harmony import */ var _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/block-editor */ "@wordpress/block-editor");
+/* harmony import */ var _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _wordpress_element__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @wordpress/element */ "@wordpress/element");
+/* harmony import */ var _wordpress_element__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(_wordpress_element__WEBPACK_IMPORTED_MODULE_3__);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__);
 
 
-function save({
+
+
+// TODO: Чет херня. Подумать, может можно сделать лучше. Если, что вынести в отдельные утилиты.
+
+function svgToReactElement(svgElement) {
+  if (!svgElement) return null;
+  const tagName = svgElement.tagName.toLowerCase();
+  const attributes = {};
+
+  // Копируем все атрибуты
+  Array.from(svgElement.attributes).forEach(attr => {
+    let attrName = attr.name;
+
+    // Преобразуем атрибуты в camelCase для React
+    if (attrName === 'class') attrName = 'className';
+    if (attrName.includes('-')) {
+      attrName = attrName.replace(/-([a-z])/g, g => g[1].toUpperCase());
+    }
+    attributes[attrName] = attr.value;
+  });
+
+  // Рекурсивно обрабатываем дочерние элементы
+  const children = Array.from(svgElement.childNodes).map((child, index) => {
+    if (child.nodeType === Node.ELEMENT_NODE) {
+      return svgToReactElement(child);
+    } else if (child.nodeType === Node.TEXT_NODE && child.textContent.trim()) {
+      return child.textContent;
+    }
+    return null;
+  }).filter(Boolean);
+  return (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_3__.createElement)(tagName, {
+    ...attributes,
+    key: Math.random()
+  }, ...children);
+}
+function Save({
   attributes
 }) {
+  // Как будто бы здесь лучше не использовать деструктуризацию
   const {
-    url,
-    alt
+    iconId,
+    iconUrl,
+    iconAlt,
+    action,
+    target
   } = attributes;
-  const blockProps = _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_0__.useBlockProps.save();
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
-    ...blockProps,
-    children: url && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("img", {
-      src: url,
-      alt: alt || ''
+  const [loadIcon, setLoadIcon] = (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_3__.useState)(null);
+
+  // // TODO: как будто бы можно упросить и написать лучше
+  (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_3__.useEffect)(() => {
+    if (iconUrl && iconUrl.endsWith('.svg')) {
+      fetch(iconUrl).then(response => response.text()).then(svgText => {
+        const parser = new DOMParser();
+        const svgDoc = parser.parseFromString(svgText, 'image/svg+xml');
+        const svgElement = svgDoc.documentElement;
+        const test = svgToReactElement(svgElement);
+        setLoadIcon(test);
+      });
+    }
+  }, [iconUrl]);
+  return (
+    /*#__PURE__*/
+    // TODO: Нунжна ли здесь обертка в div? Может сразу a?
+    (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+      ..._wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.useBlockProps.save({
+        className: 'btn-icon'
+      }),
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("a", {
+        href: action,
+        "aria-label": iconAlt,
+        target: target,
+        rel: "noreferrer",
+        children: iconId && loadIcon ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_wordpress_icons__WEBPACK_IMPORTED_MODULE_0__["default"], {
+          icon: loadIcon
+        }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_wordpress_icons__WEBPACK_IMPORTED_MODULE_0__["default"], {
+          icon: _wordpress_icons__WEBPACK_IMPORTED_MODULE_1__["default"]
+        })
+      })
     })
-  });
+  );
 }
 
 /***/ }),

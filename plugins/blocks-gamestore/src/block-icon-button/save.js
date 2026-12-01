@@ -1,5 +1,5 @@
-import { MediaUploadCheck, MediaUpload } from '@wordpress/block-editor';
 import { capturePhoto, Icon } from '@wordpress/icons';
+import { useBlockProps } from '@wordpress/block-editor';
 import { useState, useEffect, createElement } from '@wordpress/element';
 
 // TODO: Чет херня. Подумать, может можно сделать лучше. Если, что вынести в отдельные утилиты.
@@ -35,14 +35,15 @@ function svgToReactElement(svgElement) {
     return createElement(tagName, { ...attributes, key: Math.random() }, ...children);
 }
 
-export default function({attributes, setAttributes}) {
-	const {url, alt} = attributes;
+export default function Save({ attributes }) {
+	// Как будто бы здесь лучше не использовать деструктуризацию
+	const {iconId, iconUrl, iconAlt, action, target} = attributes;
 	const [loadIcon, setLoadIcon] = useState(null);
-	
-	// TODO: как будто бы можно упросить и написать лучше
+
+	// // TODO: как будто бы можно упросить и написать лучше
 	useEffect(() => {
-		if(url && url.endsWith('.svg')) {
-			fetch(url)
+		if(iconUrl && iconUrl.endsWith('.svg')) {
+			fetch(iconUrl)
 				.then(response => response.text())
 				.then(svgText => {
 					const parser = new DOMParser();
@@ -54,12 +55,15 @@ export default function({attributes, setAttributes}) {
 					setLoadIcon(test);
 				})
 		}
-	}, [url])
+	}, [iconUrl])
 
 	return (
-		<div className='btn-icon'>
-			<a href={url} aria-label={alt} target="_blank" rel="noreferrer">
-				{(attributes.id && loadIcon) ? (
+		// TODO: Нунжна ли здесь обертка в div? Может сразу a?
+		<div {...useBlockProps.save({ className: 'btn-icon' })}>
+			<a 
+			href={action} aria-label={iconAlt} target={target} rel="noreferrer"
+			>
+				{(iconId && loadIcon) ? (
 						<Icon icon={loadIcon} />
 				) : (
 						<Icon icon={capturePhoto} />
